@@ -4,9 +4,9 @@ cd android
 ./gradlew clean
 cd ..
 watchman watch-del-all
-npx react-native start --reset-cache
+bunx react-native start --reset-cache
 CTRL + C (uygulamayı kapatmak için)
-npx react-native run-android
+bunx react-native run-android
 ```
 
 ## Eğer Klasör Dizini Değiştirirseniz
