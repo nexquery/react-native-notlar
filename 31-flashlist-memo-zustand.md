@@ -5,7 +5,6 @@
  * Created Date: Sunday, December 27th 2026, 7:01:33 pm
  * Author: Burak
  * 
- * Copyright (c) 2026 Your Company
  */
 
 import { create } from "zustand";
