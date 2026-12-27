@@ -1,3 +1,4 @@
+## Örnek 1
 ```tsx
 /*
  * Filename: c:\PROJELER\HOOK_TEST\src\App.tsx
@@ -148,6 +149,84 @@ const styles = StyleSheet.create(
         backgroundColor: 'black',
         padding: 10,
         alignItems: "center",
+    },
+})
+```
+## Örnek 2
+```tsx
+/*
+ * Filename: c:\PROJELER\HOOK_TEST\src\App.tsx
+ * Path: c:\PROJELER\HOOK_TEST
+ * Created Date: Sunday, December 27th 2026, 7:01:33 pm
+ * Author: Burak
+ * 
+ */
+
+import { useCallback, useState } from "react";
+import { View, Text, Pressable, StyleSheet, StatusBar } from "react-native";
+
+export default function App()
+{
+    // Uygulama ilk açıldığında sayı değerini 1 olarak ayarlıyoruz
+    const [sayi, setSayi] = useState(1);
+
+    // İlk mount olduğunda sayı değeri 1 olarak okunduğu için [] kısmında değişiklik olana kadar 1 olarak kalır
+    const sayiArttir = useCallback(() =>
+    {
+        // Sayı değeri hep 1 olarak okunacak
+        // ama array kısmını [sayi] olarak yapsaydık buradaki değer de güncellenecek ve 5 den fazla olduğunda
+        // sayıyı sıfırlayacaktı
+        if(sayi >= 5)
+        {
+            setSayi(0);
+        }
+        else
+        {
+            setSayi((p) => p + 1);
+        }
+
+        // Referansı sabit tutup sayı değerini sıfırlamak istersek şöyle yapabiliriz
+        // Bu şekilde her seferinde yeni fonksiyon (referans) oluşturulmaz
+        // setSayi((p) => (p >= 5) ? 0 : p + 1);
+
+        console.log("Sayı Değeri:", sayi);
+    },
+    []); // bu kısma [sayi] verilirse her sayı değiştiği için her seferinde yeni fonksiyon (referans) oluşturur
+    // ve ilk mount olduğunda 1 olan değer de güncellenir.
+
+    return (
+        <View style={styles.container}>
+            <StatusBar barStyle="dark-content" animated={true} />
+
+            <Text style={styles.text}>Sayı: {sayi}</Text>
+
+            <Pressable style={styles.buton} onPress={sayiArttir}>
+                <Text style={styles.butonText}>Sayıyı arttır</Text>
+            </Pressable>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create(
+{
+    container: {
+        flex: 1,
+        gap: 20,
+        paddingTop: 50,
+    },
+
+    text: {
+        textAlign: "center",
+    },
+
+    buton: {
+        backgroundColor: "black",
+        padding: 10,
+        alignItems: "center",
+    },
+
+    butonText: {
+        color: "white",
     },
 })
 ```
